@@ -1,0 +1,245 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap");
+
+@import "tailwindcss";
+
+/* =========================================================
+   VENTURA EXPORTS — DESIGN SYSTEM
+   ========================================================= */
+
+:root {
+  --ventura-black: #0d0e0d;
+  --ventura-black-deep: #090a09;
+
+  --ventura-surface: #131513;
+  --ventura-surface-light: #191b19;
+
+  --ventura-ivory: #f2eee5;
+  --ventura-ivory-soft: #ddd7ca;
+
+  --ventura-brass: #b59a68;
+  --ventura-brass-soft: #c5ad7d;
+
+  --ventura-muted: rgba(242, 238, 229, 0.58);
+  --ventura-muted-dark: rgba(242, 238, 229, 0.32);
+
+  --page-padding: clamp(1.25rem, 4vw, 5rem);
+  --content-width: 1440px;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ventura-black);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--ventura-black);
+  color: var(--ventura-ivory);
+
+  font-family:
+    "Manrope",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--ventura-brass);
+  color: var(--ventura-black);
+}
+
+/* =========================================================
+   TYPOGRAPHY
+   ========================================================= */
+
+.display-serif {
+  font-family:
+    "DM Serif Display",
+    Georgia,
+    serif;
+
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.eyebrow {
+  color: var(--ventura-brass-soft);
+
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1;
+
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   LAYOUT
+   ========================================================= */
+
+.ventura-container {
+  width: min(
+    calc(100% - (var(--page-padding) * 2)),
+    var(--content-width)
+  );
+
+  margin-inline: auto;
+}
+
+.ventura-section {
+  padding-block: clamp(6rem, 11vw, 11rem);
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.ventura-button {
+  display: inline-flex;
+  min-height: 48px;
+
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+
+  padding-inline: 1.25rem;
+
+  border: 1px solid transparent;
+
+  font-size: 0.67rem;
+  font-weight: 700;
+  line-height: 1;
+
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease,
+    color 300ms ease,
+    transform 300ms ease;
+}
+
+.ventura-button:hover {
+  transform: translateY(-1px);
+}
+
+.ventura-button-primary {
+  background: var(--ventura-ivory);
+  color: var(--ventura-black);
+}
+
+.ventura-button-primary:hover {
+  background: white;
+}
+
+.ventura-button-secondary {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--ventura-ivory);
+}
+
+.ventura-button-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* =========================================================
+   IMAGE SYSTEM
+   ========================================================= */
+
+.ventura-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transition:
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 500ms ease;
+}
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ventura-black-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(181, 154, 104, 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(181, 154, 104, 0.6);
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) {
+  :root {
+    --page-padding: 1.25rem;
+  }
+
+  .ventura-section {
+    padding-block: 5.5rem;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -23,6 +23,40 @@ function Navbar() {
     };
   }, []);
 
+  /*
+   * ============================================================
+   * SMOOTH NAVIGATION WITHOUT URL HASH
+   * ============================================================
+   *
+   * Prevents the browser from changing:
+   *
+   * venturaexports.in/#quality
+   *
+   * Instead, it smoothly scrolls directly to the section while
+   * keeping the current URL completely unchanged.
+   */
+  const handleNavigation = (event, href) => {
+    event.preventDefault();
+
+    if (!href) return;
+
+    const targetId = href.startsWith("#")
+      ? href.substring(1)
+      : href;
+
+    const target = document.getElementById(targetId);
+
+    if (!target) return;
+
+    target.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+
+    // Keep mobile menu behavior unchanged.
+    setMobileOpen(false);
+  };
+
   const closeMobile = () => {
     setMobileOpen(false);
   };
@@ -46,16 +80,18 @@ function Navbar() {
               scrolled ? "h-[80px]" : "h-[88px]"
             }`}
           >
-
             {/* =================================================
                 BRAND
             ================================================== */}
 
             <a
               href="#top"
+              onClick={(event) => handleNavigation(event, "#top")}
               className="group relative z-10 flex shrink-0 items-center"
               aria-label="Ventura Exports home"
             >
+              {/* Premium logo plaque */}
+
               <div
                 className={`
                   relative flex items-center justify-center
@@ -73,12 +109,11 @@ function Navbar() {
                   }
                 `}
               >
-
-                {/* Inner frame */}
+                {/* Subtle inner frame */}
 
                 <div className="pointer-events-none absolute inset-[4px] border border-black/[0.08]" />
 
-                {/* Brass accent */}
+                {/* Very subtle brass accent */}
 
                 <div className="pointer-events-none absolute left-0 top-0 h-px w-1/2 bg-[var(--ventura-brass)]/50" />
 
@@ -97,7 +132,6 @@ function Navbar() {
                     }
                   `}
                 />
-
               </div>
             </a>
 
@@ -106,11 +140,13 @@ function Navbar() {
             ================================================== */}
 
             <nav className="hidden items-center gap-8 lg:flex xl:gap-9">
-
               {siteConfig.navigation.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
+                  onClick={(event) =>
+                    handleNavigation(event, item.href)
+                  }
                   className="group relative py-2 text-[0.69rem] font-medium uppercase tracking-[0.14em] text-white/70 transition-colors duration-300 hover:text-white"
                 >
                   {item.label}
@@ -118,7 +154,6 @@ function Navbar() {
                   <span className="absolute bottom-0 left-0 h-px w-0 bg-[var(--ventura-brass)] transition-all duration-300 ease-out group-hover:w-full" />
                 </a>
               ))}
-
             </nav>
 
             {/* =================================================
@@ -127,7 +162,7 @@ function Navbar() {
 
             <div className="hidden items-center gap-5 lg:flex">
 
-              {/* EMAIL */}
+              {/* Email */}
 
               <a
                 href="https://mail.google.com/mail/?view=cm&fs=1&to=rudra@venturaexports.in"
@@ -144,15 +179,17 @@ function Navbar() {
                 />
               </a>
 
-              {/* REQUEST QUOTE */}
+              {/* Request Quote */}
 
               <a
                 href="#quote"
+                onClick={(event) =>
+                  handleNavigation(event, "#quote")
+                }
                 className="ventura-button ventura-button-primary min-h-[43px] px-5 text-[0.64rem]"
               >
                 Request a Quote
               </a>
-
             </div>
 
             {/* =================================================
@@ -161,9 +198,13 @@ function Navbar() {
 
             <button
               type="button"
-              onClick={() => setMobileOpen((current) => !current)}
+              onClick={() =>
+                setMobileOpen((current) => !current)
+              }
               className="relative z-50 flex h-10 w-10 items-center justify-center border border-white/[0.16] bg-black/10 text-white transition-colors duration-300 hover:border-white/30 lg:hidden"
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-label={
+                mobileOpen ? "Close menu" : "Open menu"
+              }
               aria-expanded={mobileOpen}
             >
               {mobileOpen ? (
@@ -178,7 +219,6 @@ function Navbar() {
                 />
               )}
             </button>
-
           </div>
         </div>
       </header>
@@ -208,39 +248,38 @@ function Navbar() {
             }}
             className="fixed inset-0 z-40 min-h-screen bg-[#0d0e0d] lg:hidden"
           >
-
             <div className="ventura-container flex min-h-screen flex-col pt-28">
 
-              {/* =================================================
-                  MOBILE NAVIGATION LINKS
-              ================================================== */}
+              {/* Mobile navigation links */}
 
               <nav className="flex flex-col">
+                {siteConfig.navigation.map(
+                  (item, index) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      onClick={(event) =>
+                        handleNavigation(
+                          event,
+                          item.href
+                        )
+                      }
+                      className="group flex items-center justify-between border-b border-white/[0.08] py-5 text-[1.65rem] font-medium tracking-[-0.035em] text-white transition-colors duration-300 hover:text-white/65"
+                    >
+                      <span>{item.label}</span>
 
-                {siteConfig.navigation.map((item, index) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    onClick={closeMobile}
-                    className="group flex items-center justify-between border-b border-white/[0.08] py-5 text-[1.65rem] font-medium tracking-[-0.035em] text-white transition-colors duration-300 hover:text-white/65"
-                  >
-
-                    <span>
-                      {item.label}
-                    </span>
-
-                    <span className="text-[0.62rem] font-medium tracking-[0.15em] text-[var(--ventura-brass)]">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-
-                  </a>
-                ))}
-
+                      <span className="text-[0.62rem] font-medium tracking-[0.15em] text-[var(--ventura-brass)]">
+                        {String(index + 1).padStart(
+                          2,
+                          "0"
+                        )}
+                      </span>
+                    </a>
+                  )
+                )}
               </nav>
 
-              {/* =================================================
-                  MOBILE CONTACT AREA
-              ================================================== */}
+              {/* Mobile contact area */}
 
               <div className="mt-auto border-t border-white/[0.08] py-8">
 
@@ -248,49 +287,34 @@ function Navbar() {
                   Direct B2B enquiries
                 </p>
 
-                {/* EMAIL */}
-
                 <a
                   href="https://mail.google.com/mail/?view=cm&fs=1&to=rudra@venturaexports.in"
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={closeMobile}
-                  className="group flex items-center gap-2 text-[0.9rem] text-white/70 transition-colors duration-300 hover:text-white"
+                  className="block text-[1rem] text-white/75 transition-colors duration-300 hover:text-white"
                 >
-
-                  <span>
-                    rudra@venturaexports.in
-                  </span>
-
-                  <ArrowUpRight
-                    size={13}
-                    strokeWidth={1.5}
-                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-
+                  rudra@venturaexports.in
                 </a>
-
-                {/* REQUEST QUOTE */}
 
                 <a
                   href="#quote"
-                  onClick={closeMobile}
+                  onClick={(event) =>
+                    handleNavigation(
+                      event,
+                      "#quote"
+                    )
+                  }
                   className="ventura-button ventura-button-primary mt-7 w-full"
                 >
-
                   Request a Quote
 
                   <ArrowUpRight
                     size={15}
                     strokeWidth={1.7}
                   />
-
                 </a>
-
               </div>
-
             </div>
-
           </motion.div>
         )}
       </AnimatePresence>
